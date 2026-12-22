@@ -95,7 +95,7 @@ export const TIPS={
  "easy": "Too easy. My aunt could par this, and she has been dead for years. Give them something to worry about.",
  "flat": "The good players and the hackers score the same. Put some trouble where the good drives land.",
  "nochoice": "Nobody took on the water. Narrow it, or make the safe way longer, and somebody will be tempted.",
- "allbrave": "Everybody cuts the corner, so it is not brave any more. Dig that cove a little wider.",
- "nofear": "Pleasant, but nobody is frightened of it. Dig the cove wider until a few of them get wet.",
+ "allbrave": "Everybody cuts the corner, so it is not brave any more. Make the water a little wider.",
+ "nofear": "Pleasant, but nobody is frightened of it. Dig some water near the brave line.",
  "great": "Now that is a golf hole. Some went for glory, some went for a swim, and all of them will be back."
 };

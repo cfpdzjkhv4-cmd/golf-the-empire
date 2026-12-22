@@ -24,7 +24,7 @@ function resized(){dress();zoomed=zoom;size();zoom=zoomed;if(hole<0)rest(true)}l
 let restOff=false;
 function rest(force){const c=$('card');if(force)restOff=false;if(!roomy()||visit||F.room||paused||test)return;if(c.hidden){if(c.dataset.rest&&!force)restOff=true;if(restOff)return}else if(!force||!c.dataset.rest)return;
   if(scr=='map')F.lots();else if(hole<0&&E.here)clubCard();else if(hole>=0&&half())holeCard();else return;c.dataset.rest=1}
-function holeCard(){const h=holes[hole],r=S.ratings[hole];show(`<h2>Hole ${hole+1}</h2><dl><dt>Par</dt><dd>${h.par}</dd><dt>Length</dt><dd>${h.len} yards</dd><dt>Rating</dt><dd>${r?r.score.toFixed(1)+' of 10':'Being judged'}</dd><dt>Balls lost</dt><dd>${r?r.lost+' in 40':'...'}</dd></dl><p>${r&&TIPS[r.tip]||'Pick a tool, then drag on the land above.'}</p>`)}
+function holeCard(){const h=holes[hole],r=S.ratings[hole];show(`<h2>Hole ${hole+1}</h2><dl><dt>Par</dt><dd>${h.par}</dd><dt>Length</dt><dd>${h.len} yards</dd><dt>Rating</dt><dd>${r?r.score.toFixed(1)+' of 10':'Being judged'}</dd><dt>Balls lost</dt><dd>${r?r.lost+' in 40':'...'}</dd></dl><p>${r&&(r.tip=='nofear'?'Pleasant, but nobody is frightened of it. Dig some water near the brave line.':TIPS[r.tip])||'Pick a tool, then drag on the land above.'}</p>`)}
 // ---------- camera
 const goal={x:0,y:0,z:0,yaw:0,pitch:.8,dist:500},view={...goal};let zoom=1;
 const TOP=()=>$('top').offsetHeight,VH=()=>AH()-$('dock').offsetHeight,portrait=()=>AW()<VH();
