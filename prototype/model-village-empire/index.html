@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>Golf The Empire</title>
+<meta name="claude:search" content="A playable golf club tycoon concept in a 3D model village style. Explore a map of Britain, buy land or fight rivals for it in live auctions, build up 9 and 18 hole courses beside the sea, a city skyline, a town or open hills, watch golfers arrive and play, set the green fee, upgrade the clubhouse, reshape any hole and test it with forty golfers. Clock, money, reviews and reputation run live, with a dry commentator. A business simulation, not a game of golf.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wght@500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--g:#17382f;--g2:#285246;--paper:#fffdf4;--ink:#17302a;--flag:#f2b632;--red:#c9402b;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;background:#d5ebee;color:var(--ink);font:500 16px/1.35 Cabin,"Gill Sans",sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+canvas{position:absolute;left:0;top:0;touch-action:none;outline:0}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px;padding:0 14px;border-radius:12px;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--flag);outline-offset:2px}button:disabled{opacity:.45}
+#top{position:absolute;left:0;right:0;top:0;background:var(--g);color:var(--paper);padding:calc(8px + var(--sat)) max(14px,env(safe-area-inset-right,0px)) 8px max(14px,env(safe-area-inset-left,0px));display:flex;gap:4px 22px;align-items:center;flex-wrap:wrap}
+#top h1{font-size:21px;line-height:1.1;margin:0;font-weight:700;flex:1 1 150px}
+#top span{white-space:nowrap}#top b{font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}
+#top small{font-size:13px;opacity:.85;margin-right:5px}
+#cash.neg{color:#ffab98}
+#pins{isolation:isolate;position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#pins button{position:absolute;left:0;top:0;pointer-events:auto;min-height:0;width:46px;height:44px;padding:0;display:grid;place-items:center}
+#pins .lot{width:auto;min-width:40px;height:40px;place-items:center;padding:0 3px}#pins .lot i{position:relative;white-space:nowrap;border:0;border-radius:8px;padding:3px 7px;font-size:14px;box-shadow:0 2px 5px #0004}#pins .lot i:after{content:'';position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:inherit;color:inherit}
+#pins .sale i{background:#fffdf4;border-color:#fffdf4}#pins .auc i{background:#c9402b;border-color:#c9402b;color:#fff}#pins .auc.going i{outline:3px solid #f2b632}#pins .lot small{font-size:12px;margin-left:5px;font-weight:600}#pins .mine i{background:#f2b632;border-color:#f2b632}#pins .mine{z-index:3}#pins .rival i{color:#fff;border-radius:50%;width:24px;height:24px;padding:0;display:grid;place-items:center;font-size:13px}#pins .rival i:after{display:none}#pins .sel{z-index:9}#pins .sel i{outline:3px solid var(--g);outline-offset:1px}#pins .lot:hover{z-index:8}
+#pins i{font-style:normal;font-weight:700;font-size:14px;background:var(--paper);border-radius:9px;padding:2px 7px;box-shadow:0 2px 0 #0003;border-bottom:4px solid #999}
+.pop{position:absolute;left:0;top:0;font-weight:700;color:var(--paper);text-shadow:0 0 4px var(--g),0 1px 2px var(--g);font-size:17px}
+#percy{position:absolute;left:max(12px,env(safe-area-inset-left,0px));display:flex;align-items:flex-end;gap:10px;max-width:min(430px,calc(100% - 24px));pointer-events:none}
+#percy img{width:60px;height:60px;flex:none}#say{margin:0 0 6px;background:var(--paper);padding:9px 13px;border-radius:16px 16px 16px 3px;font-size:15px}
+#dock{position:absolute;left:0;right:0;bottom:0;background:var(--g);color:var(--paper);padding:8px max(10px,env(safe-area-inset-right,0px)) calc(8px + var(--sab)) max(10px,env(safe-area-inset-left,0px))}
+#row{min-height:60px;display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;max-width:900px;margin:auto}
+#row::-webkit-scrollbar{display:none}#row p{margin:0 auto;text-align:center}
+#row .t{flex:none;display:grid;justify-items:center;gap:2px;font-size:14px;padding:6px 9px;min-width:62px}
+#row .t svg{width:25px;height:25px;display:block}
+[aria-pressed=true]{background:var(--flag)!important;color:var(--ink)!important}
+.seg{display:flex;background:var(--g2);border-radius:12px;flex:none}.seg button{padding:0 13px;min-width:44px}
+.fee{display:flex;align-items:center;gap:2px;background:var(--g2);border-radius:12px;flex:none;margin-left:auto}.fee button{font-size:24px;padding:0;width:44px}.fee div{text-align:center;line-height:1.15;min-width:96px}.fee small{font-size:13px;opacity:.9;display:block}
+#modes{display:flex;gap:6px;max-width:900px;margin:4px auto 0}#modes button{flex:1;background:var(--g2);font-weight:700;padding:0 6px}
+#card{position:absolute;right:max(12px,env(safe-area-inset-right,0px));width:min(360px,calc(100% - 24px));background:var(--paper);border-radius:18px;padding:16px 18px;overflow:auto}
+#card h2{margin:0;font-size:24px;line-height:1.1}#card h3{margin:0;font-size:17px}#card p{margin:6px 0 0}
+#card .b{display:grid;grid-template-columns:72px minmax(0,1fr) 24px;align-items:center;gap:8px;font-size:15px;line-height:1.5}#card .b i{height:12px;background:var(--g);border-radius:3px;min-width:2px}
+#card .bars{margin-top:8px}#card .x{display:flex;gap:8px;margin-top:12px}#card .x button{background:var(--g);color:var(--paper);flex:1;font-weight:700}#card .x button.q{background:#e6e8da;color:var(--ink)}
+#card table{width:100%;border-collapse:collapse;margin-top:8px;font-variant-numeric:tabular-nums}#card td{padding:3px 0}#card td:last-child{text-align:right}#card tr.s td{border-top:2px solid var(--ink);font-weight:700;padding-top:6px}
+#card .f{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:10px 0;border-top:1px solid #17302a26}#card .f p{margin:0;font-size:14px}#card .f button{background:var(--g);color:var(--paper);font-weight:700}
+#card .r{border-top:1px solid #17302a26;padding:8px 0;font-size:15px}#card .st{color:#a86a00;letter-spacing:1px}
+#card .g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}#card .g button{background:#e6e8da;font-weight:700}
+#card dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:10px 0 0}#card dt{opacity:.75}#card dd{margin:0;font-weight:700;text-align:right}#card .big{font-size:18px;margin-top:10px}#card .big b{font-size:23px}
+#card .row{display:grid;grid-template-columns:1fr auto;width:100%;text-align:left;padding:8px 6px;border-radius:8px;border-top:1px solid #17302a26;gap:0 10px}#card .row:hover{background:#e6e8da}#card .row small{font-size:14px}#card .row span{font-weight:700}#card .row small:last-child{text-align:right}#card h3{margin-top:14px}
+.ham{background:var(--g);color:var(--paper);border-radius:14px;padding:12px 14px;margin-top:10px;text-align:center}.ham b{display:block;font-size:36px;line-height:1.15;font-variant-numeric:tabular-nums}.ham span{display:block;min-height:42px;font-size:15px}.ham small{font-size:15px}
+.pad{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:4px}.pad li{display:flex;align-items:center;gap:9px;padding:5px 9px;border-radius:9px;font-weight:700}.pad li.on{background:#e6e8da}.pad li.out{opacity:.5;text-decoration:line-through}.pad i{width:16px;height:22px;border-radius:4px}
+#pins.far .lot small{display:none}#row .tick{height:44px;overflow:hidden;flex:1;text-align:left;background:var(--g2);font-size:15px;line-height:1.2;padding:4px 14px}
+#card .close{float:right;margin:-8px -10px 0 0;font-size:15px;text-decoration:underline}
+[hidden]{display:none!important}
+@media(max-width:620px){#row .tick{font-size:13px;padding:3px 10px}#top{gap:2px 14px}#top h1{flex-basis:100%;font-size:18px}#top b{font-size:16px}#percy img{width:50px;height:50px}.fee div{min-width:78px}.seg button{padding:0 9px}}
+</style></head><body>
+<canvas id="c" tabindex="0" aria-label="3D model of Britain and of your golf courses"></canvas>
+<div id="pins"></div>
+<div id="percy"><img src="percy.svg" alt="Percy Hollis"><p id="say" aria-live="polite">Unpacking the model. Mind the sheep.</p></div>
+<div id="top"><h1 id="name">Golf: The Empire</h1><span id="when"></span><span><small>Bank</small><b id="cash"></b></span><span><small>Reputation</small><b id="rep"></b></span><span><small>Design</small><b id="des"></b></span><span><small>On course</small><b id="on"></b></span></div>
+<section id="card" hidden></section>
+<div id="dock"><div id="row"></div><div id="modes"></div></div>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<script type="module" src="game.js"></script>
+</body></html>

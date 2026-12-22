@@ -52,6 +52,15 @@ Challenges in version 1 are Back from the brink, Stockbroker belt and Shoestring
 
 Moved to free updates: members and committee, storms and erosion, inbox, Gazette and Fairway Review, legendary venues, live auctions, selling clubs, administration sales, generated sites, iCloud saves, music. The data and rules already written for these stay in GameCore unused until then.
 
+## December 2026: the 3D direction (Harry)
+
+1. **The whole game moves to the 3D model village look**, for 9 and 18 holes, on the existing game's rules.
+2. **It is a tycoon, not a golf game.** The player never plays a shot. "Test with 40" only judges a hole. Reference points: RollerCoaster Tycoon, Cities in Motion, SimCity.
+3. **Only coastal plots have a coastline.** Inland plots get surroundings to match where they are: a city skyline near a big city, a town, farmland, or hills.
+4. **The front page is an interactive map of Britain** where land is bought and auctioned.
+
+Tried in the browser concept (`prototype/model-village-empire`), for Harry to confirm: live auctions replace sealed bids, land comes with a rough layout already on it, and daily staff costs slow down growth.
+
 ## October 2026: price
 
 1. **Paid upfront at £1.99. No in-app purchases, ever.** Replaces the free download plus £5.99 unlock in DESIGN.md section 1. No StoreKit purchase code, no unlocks, no tip jar. Later content ships as free updates.
