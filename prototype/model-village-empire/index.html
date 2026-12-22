@@ -33,7 +33,7 @@ button:focus-visible{outline:3px solid var(--flag);outline-offset:2px}button:dis
 .seg{display:flex;background:var(--g2);border-radius:12px;flex:none}.seg button{padding:0 13px;min-width:44px}
 .fee{display:flex;align-items:center;gap:2px;background:var(--g2);border-radius:12px;flex:none;margin-left:auto}.fee button{font-size:24px;padding:0;width:44px}.fee div{text-align:center;line-height:1.15;min-width:96px}.fee small{font-size:13px;opacity:.9;display:block}
 #modes{display:flex;gap:6px;max-width:900px;margin:4px auto 0}#modes button{flex:1;background:var(--g2);font-weight:700;padding:0 6px}
-#card{position:absolute;right:max(12px,env(safe-area-inset-right,0px));width:min(360px,calc(100% - 24px));background:var(--paper);border-radius:18px;padding:16px 18px;overflow:auto}
+#card{position:absolute;right:max(12px,env(safe-area-inset-right,0px));width:min(var(--cw,360px),calc(100% - 24px));background:var(--paper);border-radius:18px;padding:16px 18px;overflow:auto}
 #card h2{margin:0;font-size:24px;line-height:1.1}#card h3{margin:0;font-size:17px}#card p{margin:6px 0 0}
 #card .b{display:grid;grid-template-columns:72px minmax(0,1fr) 24px;align-items:center;gap:8px;font-size:15px;line-height:1.5}#card .b i{height:12px;background:var(--g);border-radius:3px;min-width:2px}
 #card .bars{margin-top:8px}#card .x{display:flex;gap:8px;margin-top:12px}#card .x button{background:var(--g);color:var(--paper);flex:1;font-weight:700}#card .x button.q{background:#e6e8da;color:var(--ink)}
@@ -47,15 +47,30 @@ button:focus-visible{outline:3px solid var(--flag);outline-offset:2px}button:dis
 .pad{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:4px}.pad li{display:flex;align-items:center;gap:9px;padding:5px 9px;border-radius:9px;font-weight:700}.pad li.on{background:#e6e8da}.pad li.out{opacity:.5;text-decoration:line-through}.pad i{width:16px;height:22px;border-radius:4px}
 #pins.far .lot small{display:none}#row .tick{height:44px;overflow:hidden;flex:1;text-align:left;background:var(--g2);font-size:15px;line-height:1.2;padding:4px 14px}
 #card .close{float:right;margin:-8px -10px 0 0;font-size:15px;text-decoration:underline}
+#app{position:absolute;inset:0;overflow:hidden;container:app/size;background:#d5ebee}
+#poses{display:none}#crease{display:none}#card{z-index:2}
+#desk{display:none}
+body.wide #poses{display:flex;flex-wrap:wrap;gap:4px;align-items:center;position:absolute;left:0;right:0;top:0;height:52px;padding:4px 14px;background:#0f2821;color:var(--paper)}#poses span{font-weight:700;margin-right:10px}#poses button{min-height:40px}
+body.wide #app{top:52px}
+body.duo #app{inset:auto;left:50%;top:calc(50% + 26px);outline:12px solid #23272a;border-radius:34px;box-shadow:0 0 0 14px #5b6267,0 24px 60px #0005}body.duo{background:#b9cfcb}
+/* the half open pose: the model stands in the top half, the controls lie flat in the bottom half */
+.half #dock{top:50%;display:flex;flex-direction:column;justify-content:flex-end;padding-top:14px}.half #row{margin:0 auto;width:100%;flex:none}.half #modes{width:100%;flex:none}
+.half #card{right:12px;left:12px;width:auto;border-radius:14px;padding:12px 16px}.half #percy{left:12px}.half #crease{display:block;position:absolute;left:0;right:0;top:calc(50% - 1px);height:2px;background:linear-gradient(90deg,#0000,#0007 12%,#0007 88%,#0000)}
+.half #row{flex-wrap:wrap;justify-content:center;overflow:visible;gap:6px}.half #row .t{width:calc(20% - 6px);background:var(--g2);padding:8px 4px}.half #card .x{margin-top:8px}.half #card dl{grid-template-columns:auto 1fr auto 1fr}
+/* closed and on its side: very little height, so everything goes on one line */
+@container app (max-height:500px){#dock{display:flex;gap:8px;align-items:center}#row{flex:1;margin:0;min-height:52px}#modes{margin:0;flex:none}#modes button{padding:0 12px;flex:none}#row .tick{display:none}#percy{max-width:300px}#percy img{width:44px;height:44px}#say{font-size:14px;padding:6px 11px}#row .t{min-width:54px;padding:4px 6px;font-size:13px}#top{flex-wrap:nowrap;gap:12px}#top h1{flex:1 1 0;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#top span:last-child{display:none}#top b{font-size:16px}.seg button{padding:0 5px;min-width:38px}.fee div{min-width:80px;font-size:14px}.fee button{width:36px}}
 [hidden]{display:none!important}
-@media(max-width:620px){#row .tick{font-size:13px;padding:3px 10px}#top{gap:2px 14px}#top h1{flex-basis:100%;font-size:18px}#top b{font-size:16px}#percy img{width:50px;height:50px}.fee div{min-width:78px}.seg button{padding:0 9px}}
+@container app (max-width:619px){#row .tick{font-size:13px;padding:3px 10px}#top{gap:2px 14px}#top h1{flex-basis:100%;font-size:18px}#top b{font-size:16px}#percy img{width:50px;height:50px}.fee div{min-width:78px}.seg button{padding:0 9px}}
 </style></head><body>
+<nav id="poses" aria-label="iPhone Duo preview"></nav>
+<div id="app">
 <canvas id="c" tabindex="0" aria-label="3D model of Britain and of your golf courses"></canvas>
 <div id="pins"></div>
 <div id="percy"><img src="percy.svg" alt="Percy Hollis"><p id="say" aria-live="polite">Unpacking the model. Mind the sheep.</p></div>
 <div id="top"><h1 id="name">Golf: The Empire</h1><span id="when"></span><span><small>Bank</small><b id="cash"></b></span><span><small>Reputation</small><b id="rep"></b></span><span><small>Design</small><b id="des"></b></span><span><small>On course</small><b id="on"></b></span></div>
 <section id="card" hidden></section>
 <div id="dock"><div id="row"></div><div id="modes"></div></div>
+<div id="crease"></div></div>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
 <script type="module" src="game.js"></script>
 </body></html>

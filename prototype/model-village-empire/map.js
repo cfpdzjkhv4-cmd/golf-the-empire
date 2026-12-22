@@ -8,7 +8,7 @@ const HILLS=[[57.2,-4.6,.75,1.5,1],[57,-3.6,.35,.6,.9],[58.1,-4.7,.4,.8,.7],[55.
 const chaikin=p=>p.flatMap((a,i)=>{const b=p[(i+1)%p.length];return[[a[0]*.75+b[0]*.25,a[1]*.75+b[1]*.25],[a[0]*.25+b[0]*.75,a[1]*.25+b[1]*.75]]});
 export function makeMap(){
   const scene=new T.Scene();scene.fog=new T.FogExp2(0xd5ebee,.0004);const R=rng(1066),r=(a,b)=>a+(b-a)*R(),add=o=>(scene.add(o),o);
-  const polys=LAND.map(s=>chaikin(s.map(([lon,lat])=>{const p=pos(lat,lon);return[p.x,p.z]}))),all=polys.flat(),mg=14,mw=innerWidth>innerHeight?62:14;
+  const polys=LAND.map(s=>chaikin(s.map(([lon,lat])=>{const p=pos(lat,lon);return[p.x,p.z]}))),all=polys.flat(),mg=14,mw=document.getElementById('app').clientWidth>620?62:14;
   const x0=Math.min(...all.map(p=>p[0]))-mw,x1=Math.max(...all.map(p=>p[0]))+mw,z0=Math.min(...all.map(p=>p[1]))-mg,z1=Math.max(...all.map(p=>p[1]))+mg,W=x1-x0,D=z1-z0,mx=(x0+x1)/2,mz=(z0+z1)/2,ST=.75,nx=Math.ceil(W/ST)+1,nz=Math.ceil(D/ST)+1;
   const boxes=polys.map(p=>[Math.min(...p.map(a=>a[0])),Math.max(...p.map(a=>a[0])),Math.min(...p.map(a=>a[1])),Math.max(...p.map(a=>a[1]))]);
   const sd=(x,z)=>{let b=1e9;polys.forEach((p,k)=>{const q=boxes[k];if(x<q[0]-14||x>q[1]+14||z<q[2]-14||z>q[3]+14)return;let d=1e9,ins=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const ax=p[j][0],az=p[j][1],bx=p[i][0],bz=p[i][1],ex=bx-ax,ez=bz-az,t=cl(((x-ax)*ex+(z-az)*ez)/(ex*ex+ez*ez||1)),u=x-ax-t*ex,v=z-az-t*ez,e=u*u+v*v;if(e<d)d=e;if((az>z)!=(bz>z)&&x<(bx-ax)*(z-az)/(bz-az)+ax)ins=!ins}d=Math.sqrt(d)*(ins?-1:1);if(d<b)b=d});return -b};

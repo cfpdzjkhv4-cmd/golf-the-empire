@@ -59,6 +59,8 @@ Moved to free updates: members and committee, storms and erosion, inbox, Gazette
 3. **Only coastal plots have a coastline.** Inland plots get surroundings to match where they are: a city skyline near a big city, a town, farmland, or hills.
 4. **The front page is an interactive map of Britain** where land is bought and auctioned.
 
+5. **iPhone Duo is a first class target.** Closed (466 x 678 points): the phone layout. Open (890 x 626): a side panel stays beside the model. Half open: the model in the top half, controls in the bottom half. Folding never loses the player's place. Point sizes are worked out from Apple's published pixels at 3x, so confirm them in the simulator. Building for it needs Xcode 27.1; lay out by size class, never by orientation.
+
 Tried in the browser concept (`prototype/model-village-empire`), for Harry to confirm: live auctions replace sealed bids, land comes with a rough layout already on it, and daily staff costs slow down growth.
 
 ## October 2026: price
