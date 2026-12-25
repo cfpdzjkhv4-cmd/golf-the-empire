@@ -26,7 +26,7 @@ export function setup(n,k,seed){
   const pars=n==9?[4,3,5,4,4,3,4,5,4]:[4,4,3,5,4,3,4,4,5,4,3,4,5,4,4,3,5,4];
   for(let i=0;i<n;i++){const[c,q]=cells[i],par=pars[i],up=i%2?-1:1,len=par==3?r(56,70):par==4?r(112,132):r(148,158),x=cx(c),z=rz(q)+r(-1,1)*(ROW-len-22)/2,bend=par==3?0:(R()<.5?-1:1)*r(6,16);
     const t={x:x+r(-7,7)-bend*.35,z:z+up*len/2},g={x:x+r(-7,7)-bend*.35,z:z-up*len/2},mid=[x+bend*1.15,z+r(-14,14)];
-    const h={i,par,tee:t,cup:g,up,line:curve([t.x,t.z],mid,[g.x,g.z]),bend,bunkers:[],ponds:[],len:Math.round(len*YD*1.03),gr:r(7.6,10),tilt:r(-.05,.05)};
+    const h={i,cx:c,q:q?-1:1,par,tee:t,cup:g,up,line:curve([t.x,t.z],mid,[g.x,g.z]),bend,mid,bunkers:[],ponds:[],len:Math.round(len*YD*1.03),gr:r(7.6,10),tilt:r(-.05,.05)};
     const sx=()=>R()<.5?-1:1;
     if(par==3){if(R()<T.pond+.35)h.ponds.push([mix(t.x,g.x,.55)+r(-3,3),mix(t.z,g.z,.55),r(12,16),r(9,13)])}
     else{if(R()<T.pond){const s=sx();h.ponds.push([g.x+s*r(12,15),g.z+up*r(-2,9),r(6,8),r(9,14)])}
@@ -36,7 +36,7 @@ export function setup(n,k,seed){
     holes.push(h)}
   const grid=holes.map(h=>h),sd=seed*3.7;
   for(let j=0;j<NZ;j++)for(let i=0;i<NX;i++){const x=-W/2+i*C,z=-L/2+j*C,q=j*NX+i;
-    let f=1e9,gd=1e9,td=1e9,g=null,te=null;for(const h of grid){if(Math.abs(h.cup.x-x)>LANE*1.3||(h.cup.z<0)!=(z<0)&&Math.abs(z)>14)continue;const a=segs(h.line,x,z);
+    let f=1e9,gd=1e9,td=1e9,g=null,te=null;for(const h of grid){if(Math.abs(h.cup.x-x)>LANE*1.3||(h.q<0)!=(z<sw/2)&&Math.abs(z-sw/2)>14)continue;const a=segs(h.line,x,z);
       // the fairway starts a little way off the tee and stops short of the green
       const s=Math.hypot(x-h.tee.x,z-h.tee.z),fw=h.par==3?1e9:s<24?a+(24-s)*1.4:a;if(fw<f)f=fw;
       const e=Math.hypot((x-h.cup.x)*(h.i%2?1.05:.92),(z-h.cup.z)*(h.i%2?.95:1.08))+(vn(x*.2+h.i*9,z*.2)-.5)*3.4-(h.gr-7);if(e<gd){gd=e;g=h}
@@ -52,7 +52,7 @@ export function setup(n,k,seed){
     const nn=vn(x*.1,z*.1),o=q*4;H[q]=h;
     M[o]=255*Math.max(cl(.5+(6.4+nn*3-f)*.35),cl(.5+(9.4-gd)*.35));M[o+1]=255*cl(.5+(7.2-gd)*.35);M[o+3]=255*cl(.5+(1-td)*2.2)}
   const each=(x,z,r,fn)=>{for(let j=Math.max(0,z-r+L/2|0);j<=Math.min(NZ-1,z+r+L/2+1);j++)for(let i=Math.max(0,x-r+W/2|0);i<=Math.min(NX-1,x+r+W/2+1);i++)fn(j*NX+i,-W/2+i*C,-L/2+j*C)};
-  const pond=(px,pz,rx,rz2,h)=>each(px,pz,Math.max(rx,rz2)+9,(q,x,z)=>{const e=Math.hypot((x-px)/rx,(z-pz)/rz2)+(vn(x*.13+px,z*.13)-.5)*.5,s=(e-1)*Math.min(rx,rz2);if(h){const keep=Math.min(Math.hypot(x-h.cup.x,z-h.cup.z)-h.gr-1.6,Math.hypot(x-h.tee.x,z-h.tee.z)-6.5);if(keep<0)return}
+  const pond=(px,pz,rx,rz2,h)=>each(px,pz,Math.max(rx,rz2)+9,(q,x,z)=>{const e=Math.hypot((x-px)/rx,(z-pz)/rz2)+(vn(x*.13+px,z*.13)-.5)*.5,s=(e-1)*Math.min(rx,rz2);if(h){for(const o of holes)if(Math.hypot(x-o.cup.x,z-o.cup.z)<o.gr+1.6||Math.hypot(x-o.tee.x,z-o.tee.z)<6.5)return}
     if(s<6)H[q]=Math.min(H[q],mix(-2.4,Math.max(H[q],1),ss(-4,6,s)));if(s<1)for(let c=0;c<3;c++)M[q*4+c]*=cl(s)});
   for(const h of holes)for(const p of h.ponds)pond(...p,h);
   if(spare)pond(spare.x,spare.z,14,26);
@@ -65,6 +65,8 @@ export function setup(n,k,seed){
   const area=W*L/9000;for(let q=0;q<area*62*T.trees;q++){const x=r(-W/2,W/2),z=r(-L/2,L/2);if(vn(x*.05+40+sd,z*.05)>.47||R()<.12)add(T.tree,x,z,R)}
   for(let q=0;q<area*60*T.shrubs;q++){const x=r(-W/2,W/2),z=r(-L/2,L/2);if(vn(x*.07+20,z*.07+sd)>.52)add('gorse',x,z,R)}
   setHole(0)}
+// After a tee or green has moved: the new line, length and par.
+export function relay(i){const h=holes[i],a=h.tee,b=h.cup,mx=(a.x+b.x)/2,mz=(a.z+b.z)/2;h.line=curve([a.x,a.z],[mx+h.bend*1.15,mz],[b.x,b.z]);const l=Math.hypot(a.x-b.x,a.z-b.z);h.len=Math.round(l*YD*1.03);h.par=l<88?3:l<141?4:5}
 export function setHole(i){Object.assign(cup,holes[i].cup);Object.assign(tee,holes[i].tee);gather()}
 export function gather(){const x0=Math.min(cup.x,tee.x)-46,x1=Math.max(cup.x,tee.x)+46,z0=Math.min(cup.z,tee.z)-34,z1=Math.max(cup.z,tee.z)+34;near=plants.filter(p=>p.x>x0&&p.x<x1&&p.z>z0&&p.z<z1)}
 export function add(k,x,z,R=Math.random){

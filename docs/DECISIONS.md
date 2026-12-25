@@ -61,6 +61,9 @@ Moved to free updates: members and committee, storms and erosion, inbox, Gazette
 
 5. **iPhone Duo is a first class target.** Closed (466 x 678 points): the phone layout. Open (890 x 626): a side panel stays beside the model. Half open: the model in the top half, controls in the bottom half. Folding never loses the player's place. Point sizes are worked out from Apple's published pixels at 3x, so confirm them in the simulator. Building for it needs Xcode 27.1; lay out by size class, never by orientation.
 
+6. **Auctions happen in a room.** Curtains close and open on a 3D saleroom with an auctioneer, the rivals in their seats and the player's own paddle. Rivals look comfortable, uneasy or sweating as they near their limit, with a little bluffing. Once a lot the player may stare at one rival: about two times in three it lowers their limit, otherwise it raises it.
+7. **Courses are built from whole pieces.** Ponds, bunkers, mounds, trees, greens and tees are dropped, dragged, resized and turned, with the price and the effect on the hole's rating shown before anything is paid. Greens and tees can move, which can change the par. Freehand shaping stays as a second mode.
+
 Tried in the browser concept (`prototype/model-village-empire`), for Harry to confirm: live auctions replace sealed bids, land comes with a rough layout already on it, and daily staff costs slow down growth.
 
 ## October 2026: price

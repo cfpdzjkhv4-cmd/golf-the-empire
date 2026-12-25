@@ -24,12 +24,16 @@ export function start(){for(const r of RIVALS){E.rival[r.id]={cash:r.cash,next:0
 function starters(){const q=Object.values(E.list).filter(l=>l.kind=='quiet').length;if(q<2)PLOTS.filter(p=>free(p)&&p.prestige<1.3&&price(p.id)<90000).sort((a,b)=>price(a.id)-price(b.id)).slice(0,2-q).forEach(p=>list(p.id))}
 // ---------- auctions. Every bidder has a private limit; the reserve is 90% of the guide.
 export function openSale(l){const p=plot(l.id),step=Math.max(1000,k1(l.g*.04));return{l,p,step,reserve:k1(l.g*.9),price:0,who:null,next:k1(l.g*.7),quiet:0,log:[],done:false,
-  b:l.rivals.map(id=>{const r=rivalOf(id),max=Math.min(k1(l.g*rr(...r.mul)),E.rival[id].cash);return count(id)<r.max&&max>=l.g*.7?{id,n:r.s,c:r.c,max,out:false}:null}).filter(Boolean)}}
+  b:l.rivals.map(id=>{const r=rivalOf(id),max=Math.min(k1(l.g*rr(...r.mul)),E.rival[id].cash);return count(id)<r.max&&max>=l.g*.7?{id,n:r.s,c:r.c,max,poker:rr(.94,1.09),out:false}:null}).filter(Boolean)}}
 export function bid(a,who,v){a.price=v;a.who=who;a.next=v+a.step;a.quiet=0;a.log.unshift({who,v})}
 export function yourBid(a,jump){const v=a.next+(jump?a.step*3:0);if(a.who=='you'||v>S.cash)return false;if(jump)for(const b of a.b)if(!b.out)b.max*=rr(.9,1);bid(a,'you',v);return true}
+// How a rival looks: 0 comfortable, 1 uneasy, 2 sweating. Everybody bluffs a little, so it is a hint and not a promise.
+export const mood=(a,b)=>{const r=(b.max*b.poker-a.next)/a.l.g;return b.out||r<.05?2:r<.2?1:0};
+// Once a lot, stare at somebody. Usually it rattles them. Sometimes it makes them cross.
+export function stare(a,id){const b=a.b.find(b=>b.id==id);if(a.stared||a.done||!b||b.out)return null;a.stared=true;const won=R()<.64;b.max*=won?rr(.85,.94):rr(1.03,1.09);return won}
 // One beat of the saleroom: somebody bids, or the hammer gets closer.
 export function beat(a){if(a.done)return'done';for(const b of a.b)if(!b.out&&b.max<a.next&&a.who!=b.id){b.out=true;return{drop:b}}
-  const c=a.b.filter(b=>!b.out&&b.id!=a.who);if(c.length&&R()<.8){const b=pick(c);bid(a,b.id,a.next);return{bid:b}}
+  const c=a.b.filter(b=>!b.out&&b.id!=a.who);if(c.length&&R()<.8){const b=pick(c),j=R()<.12&&b.max>=a.next+a.step*2;bid(a,b.id,a.next+(j?a.step*2:0));return{bid:b,jump:j}}
   if(c.length)return'wait';a.quiet++;if(a.quiet<3)return a.quiet==1?'once':'twice';a.done=true;return'sold'}
 export function settle(a){const{l,p}=a;delete E.list[l.id];if(!a.who||a.price<a.reserve){const q=E.list[l.id]={...l,kind:'quiet',disc:.88,going:false,ends:E.day+ri(6,12)};news(`${p.name} fails to sell. Yours for ${gbp(ask(q))} if you want it.`);return'unsold'}
   if(a.who=='you'){S.cash-=a.price;news(`${p.name} sold to you for ${gbp(a.price)}. Rumours of big plans.`);acquire(l.id,l.built,a.price);return'won'}
